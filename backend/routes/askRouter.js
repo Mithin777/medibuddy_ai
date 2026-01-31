@@ -15,7 +15,7 @@ router.post("/", authMiddleware, async (req, res) => {
   }
 
   const { question } = req.body;
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
   const systemPrompt = `
 You are InfoCheckAI — an AI that answers *any* type of question (general knowledge, tech, health, science, etc.).
@@ -78,7 +78,7 @@ Return ONLY JSON, no extra text.
         await new Promise(r => setTimeout(r, waitTime));
       } else {
         console.error("Gemini API Error:", error);
-        return res.status(500).json({ error: "Something went wrong with Gemini API." });
+        return res.status(500).json({ error: "Something went wrong with Gemini API: " + error.message });
       }
     }
   }

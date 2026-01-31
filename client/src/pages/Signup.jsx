@@ -45,134 +45,132 @@ export default function Signup() {
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-50 items-center justify-center px-4">
-      <div className="bg-white shadow-lg rounded-lg w-full max-w-md p-8">
-        <h2 className="text-3xl font-bold text-center text-blue-600">Sign Up</h2>
-        <p className="text-center text-gray-500 mt-2">
-          Join Medi-BuddyAi and fight health misinformation
-        </p>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-400 via-blue-500 to-purple-600 p-4 animate-fade-in">
+      <div className="glass rounded-3xl max-w-lg w-full p-8 md:p-10 relative overflow-hidden">
+
+        {/* Decorative elements */}
+        <div className="absolute top-0 left-0 w-32 h-32 bg-white/20 rounded-full blur-2xl -translate-x-10 -translate-y-10"></div>
+        <div className="absolute bottom-0 right-0 w-32 h-32 bg-teal-400/20 rounded-full blur-2xl translate-x-10 translate-y-10"></div>
+
+        <div className="text-center mb-6 relative z-10">
+          <h1 className="text-3xl font-bold text-gray-800 tracking-tight">Create Account</h1>
+          <p className="text-gray-600 mt-2">Join Medi-BuddyAi today</p>
+        </div>
 
         {/* Toggle Buttons */}
-        <div className="flex justify-center gap-4 mt-6">
+        <div className="flex justify-center gap-4 mb-6 relative z-10 bg-white/30 p-1.5 rounded-xl backdrop-blur-sm">
           <button
             type="button"
-            className={`px-4 py-2 rounded-lg font-medium transition ${
-              !isDoctor
-                ? "bg-blue-600 text-white"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-            }`}
+            className={`flex-1 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 ${!isDoctor
+                ? "bg-white text-blue-600 shadow-md transform scale-105"
+                : "text-gray-600 hover:bg-white/50"
+              }`}
             onClick={() => {
               setIsDoctor(false);
               setIsDoctorConfirmed(false);
             }}
           >
-            Sign Up as User
+            User
           </button>
           <button
             type="button"
-            className={`px-4 py-2 rounded-lg font-medium transition ${
-              isDoctor
-                ? "bg-blue-600 text-white"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-            }`}
+            className={`flex-1 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 ${isDoctor
+                ? "bg-white text-blue-600 shadow-md transform scale-105"
+                : "text-gray-600 hover:bg-white/50"
+              }`}
             onClick={() => setIsDoctor(true)}
           >
-            Sign Up as Doctor
+            Doctor
           </button>
         </div>
 
-        {/* Signup Form */}
-        <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+        <form className="space-y-4 relative z-10" onSubmit={handleSubmit}>
           <div>
-            <label className="block text-gray-600 font-medium mb-1">Name</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1 ml-1">Full Name</label>
             <input
               name="name"
               type="text"
               placeholder="Enter your full name"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+              className="w-full px-5 py-3 bg-white/50 border border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all outline-none"
               required
             />
           </div>
 
           <div>
-            <label className="block text-gray-600 font-medium mb-1">Email</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1 ml-1">Email</label>
             <input
               name="email"
               type="email"
-              placeholder="Enter your email"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+              placeholder="you@example.com"
+              className="w-full px-5 py-3 bg-white/50 border border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all outline-none"
               required
             />
           </div>
 
           {isDoctor && (
-            <>
+            <div className="animate-fade-in space-y-4">
               <div>
-                <label className="block text-gray-600 font-medium mb-1">
-                  Phone Number
-                </label>
+                <label className="block text-sm font-semibold text-gray-700 mb-1 ml-1">Phone Number</label>
                 <input
                   type="tel"
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
                   placeholder="Enter your phone number"
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+                  className="w-full px-5 py-3 bg-white/50 border border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all outline-none"
                   required={isDoctor}
                 />
               </div>
 
               <div>
-                <label className="block text-gray-600 font-medium mb-1">
-                  Description
-                </label>
+                <label className="block text-sm font-semibold text-gray-700 mb-1 ml-1">Specialization / Description</label>
                 <input
-                  type="tel"
+                  type="text"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="In which ur or profession"
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+                  placeholder="e.g. Cardiologist"
+                  className="w-full px-5 py-3 bg-white/50 border border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all outline-none"
                   required={isDoctor}
                 />
               </div>
 
               {/* Doctor Confirmation */}
-              <div className="flex items-center gap-2">
+              <div className="flex items-start gap-3 p-3 bg-yellow-50/50 rounded-xl border border-yellow-200/50">
                 <input
                   type="checkbox"
                   id="doctorConfirm"
                   checked={isDoctorConfirmed}
                   onChange={(e) => setIsDoctorConfirmed(e.target.checked)}
-                  className="w-4 h-4"
+                  className="w-5 h-5 mt-0.5 text-blue-600 rounded focus:ring-blue-500 border-gray-300"
                 />
-                <label htmlFor="doctorConfirm" className="text-gray-600 text-sm">
-                  I confirm that I am a licensed medical practitioner. My account will be reviewed before activation.
+                <label htmlFor="doctorConfirm" className="text-gray-600 text-xs leading-relaxed">
+                  I confirm that I am a licensed medical practitioner. My account will be reviewed by an admin before activation.
                 </label>
               </div>
-            </>
+            </div>
           )}
 
           <div>
-            <label className="block text-gray-600 font-medium mb-1">Password</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1 ml-1">Password</label>
             <input
               name="password"
               type="password"
-              placeholder="Enter your password"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+              placeholder="••••••••"
+              className="w-full px-5 py-3 bg-white/50 border border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all outline-none"
               required
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white rounded-lg py-2 hover:bg-blue-700 transition"
+            className="w-full py-3.5 mt-2 bg-gradient-to-r from-teal-600 to-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
           >
-            {isDoctor ? "Request Doctor Account" : "Sign Up"}
+            {isDoctor ? "Request Doctor Account" : "Create Account"}
           </button>
         </form>
 
-        <p className="text-center text-gray-500 mt-4">
+        <p className="mt-8 text-center text-sm text-gray-600 relative z-10">
           Already have an account?{" "}
-          <a href="/login" className="text-blue-600 hover:underline">
+          <a href="/login" className="text-blue-600 font-bold hover:underline">
             Log in
           </a>
         </p>
